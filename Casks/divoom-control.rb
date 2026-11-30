@@ -1,6 +1,6 @@
 cask "divoom-control" do
-  version "0.45.12"
-  sha256 "012d023a82ee95b4f6e34f841da4500a1beb1a43fd562522bfdcac21d9f185ee"
+  version "0.46.0"
+  sha256 "72b9f75f6bf38bce6ac09fb5926fdc2aace4744082d7bc457127500a472b41b4"
 
   url "https://github.com/ztomer/divoom_control/releases/download/v#{version}/Divoom-v#{version}.dmg"
   name "Divoom Control"
