@@ -22,8 +22,9 @@ None while nothing is open.
   `tools/gate.sh --full` in its clone and pushes nothing on red. Fetch before
   reading any version.
 - Gate of record: `tools/gate.sh --full` (steps in `.gatesrc` `GOH_CI_STEPS`),
-  run by the pre-push hook and, since `f033c40` (2026-11-08), by
-  `.github/workflows/ci.yml` on every push and pull request.
+  run by the pre-push hook. No hosted CI: the gate harness (gates_of_heck) went
+  private on 2026-11-29 and a public repo's Actions cannot resolve it, so the
+  workflow went (GOH.PUBLICCIUNREADABLE).
 
 ## Rulings in force
 
