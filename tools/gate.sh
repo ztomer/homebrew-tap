@@ -18,7 +18,7 @@ export GOH_DIR="$GOH"
 
 case "${1:-}" in
   --full)
-    # Every layer: the steps .gatesrc declares in GOH_CI_STEPS, structural first.
+    # Every layer: the steps .gatesrc declares in GOH_CI_STEPS (GOH_CI_JOBS at once).
     # There is no CI behind this tap; this IS the gate a bump must pass.
     exec "$GOH/gates/local_ci.sh" "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
     ;;
