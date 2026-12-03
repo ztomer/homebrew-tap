@@ -1,5 +1,5 @@
 class Ztools < Formula
-  desc "Local LLM tools: weekend planner, twitter summarizer, model eval"
+  desc "Local LLM tools: twitter summarizer, image renamer, model eval"
   homepage "https://github.com/ztomer/ztools"
   url "https://github.com/ztomer/ztools/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "a53e877654c8c4355b6e28c79ca65084df0219685d2c19f19240d1811603ca6b"
@@ -11,8 +11,6 @@ class Ztools < Formula
   def install
     system "cargo", "install", *std_cargo_args(path: "rust")
 
-    bin.install_symlink "ztools" => "weekend"
-    bin.install_symlink "ztools" => "weekend-plan"
     bin.install_symlink "ztools" => "twitter"
     bin.install_symlink "ztools" => "twitter-summarize"
     bin.install_symlink "ztools" => "oeval"
@@ -23,7 +21,6 @@ class Ztools < Formula
 
   test do
     assert_match "Usage", shell_output("#{bin}/ztools --help")
-    assert_match "Usage", shell_output("#{bin}/weekend --help")
     assert_match "Usage", shell_output("#{bin}/twitter --help")
     assert_match "Usage", shell_output("#{bin}/oeval --help")
     assert_match "Usage", shell_output("#{bin}/rename_images --help")
