@@ -72,3 +72,4 @@ GOH_RED_RUN=1
 
 # The one plan (goh roadmap, GOH.ROADMAPGATE): open entries only; debt in roadmap_seed.json.
 GOH_ROADMAP=ROADMAP.md
+GOH_LIVE_REGION_MIN_FILES=10            # GOH.LIVEREDRAWGATE canary 2026-12-03 (EST.LIVEREGIONFLOORS)
