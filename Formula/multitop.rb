@@ -1,8 +1,8 @@
 class Multitop < Formula
   desc "Multi-server TUI dashboard — SSH into servers, watch system stats side by side"
   homepage "https://github.com/ztomer/multitop"
-  url "https://github.com/ztomer/multitop/archive/refs/tags/v0.69.9.tar.gz"
-  sha256 "5893c2c38df915b90232c0c2d63f6f57d5b2bd9f76df44c35d5c6f85800175e5"
+  url "https://github.com/ztomer/multitop/archive/refs/tags/v0.70.0.tar.gz"
+  sha256 "9df47a13ecc3611f52e506b7eb84601eb37c5715855b828e9bfb2f24626c167b"
   license "MIT"
   head "https://github.com/ztomer/multitop.git", branch: "main"
 
@@ -14,13 +14,13 @@ class Multitop < Formula
   # build.rs hard-gates that an embedded agent matches the workspace version,
   # which these do. Bump these URLs + shas with every version bump.
   resource "multitop-agent-x86_64" do
-    url "https://github.com/ztomer/multitop/releases/download/v0.69.9/multitop-agent-x86_64-unknown-linux-musl"
-    sha256 "3f03842270a9dae42a607f35eee7352997f593bbc9039dee591ffeabc294897f"
+    url "https://github.com/ztomer/multitop/releases/download/v0.70.0/multitop-agent-x86_64-unknown-linux-musl"
+    sha256 "74589acf65cc1d60665f69053d88961c5588c034a1fad83aa1680bb60e387780"
   end
 
   resource "multitop-agent-aarch64" do
-    url "https://github.com/ztomer/multitop/releases/download/v0.69.9/multitop-agent-aarch64-unknown-linux-musl"
-    sha256 "6103522d1d5986309d9d524e1ea256e53678823d1c2991768406bc9f415e65d8"
+    url "https://github.com/ztomer/multitop/releases/download/v0.70.0/multitop-agent-aarch64-unknown-linux-musl"
+    sha256 "a1c73fcdff454eab19cf994f634a1f04290fba9bc22a0dfdb91ed02a03da4f83"
   end
 
   def install
