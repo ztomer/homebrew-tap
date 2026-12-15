@@ -5,8 +5,7 @@ pruned to git history and `CHANGELOG.md`; this file holds only what is OPEN.
 
 ## Open work
 
-None. Every tracked item is closed (last: TAP.T21, `cc92f15`, 2026-11-08). New
-work enters here with an id and a `Done when:` clause.
+None. New work enters here with an id and a `Done when:` clause.
 
 ## Phases
 
