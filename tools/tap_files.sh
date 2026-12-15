@@ -8,6 +8,10 @@
 # named such a file in `untracked_problems` but left three enumerations on disk,
 # so a stray still entered README parity and the style run. A tool that lists
 # packages goes through here, or it is the next place a stray is judged.
+GOH="${GOH_DIR:-${GOH:-$HOME/.local/share/goh/root}}"
+# bash >= 5, never Apple's 3.2 (goh lib/bash5.sh): re-execs under one, or dies naming the fix.
+# shellcheck source=/dev/null
+. "$GOH/lib/bash5.sh" || exit; goh_bash5 "$@"
 
 # True when $HERE is the root of its OWN git checkout. `--is-inside-work-tree` is
 # not that: a fixture directory nested in some other repo (a scratch dir under a
@@ -19,17 +23,18 @@ in_own_checkout() {
     [ -z "$prefix" ]
 }
 
-# Print the absolute path of every package file (Formula/**.rb, Casks/**.rb), sorted:
-# the TRACKED ones when $HERE is a checkout, whatever is on disk when it is not
-# (a test fixture has no index to ask). A tracked file deleted from the working
-# tree is skipped, not listed: there is nothing to read.
+# Set PACKAGES to the path, under $HERE, of every package file (Formula/**.rb,
+# Casks/**.rb), sorted: the TRACKED ones when $HERE is a checkout, whatever is on disk
+# when it is not (a test fixture has no index to ask). A tracked file deleted from the
+# working tree is skipped, not listed: there is nothing to read.
 package_files() {
     local f
+    PACKAGES=()
     if in_own_checkout; then
         while IFS= read -r f; do
-            [ -f "$HERE/$f" ] && printf '%s\n' "$HERE/$f"
-        done < <(git -C "$HERE" ls-files -- 'Formula/*.rb' 'Casks/*.rb' | sort)
+            [ ! -f "$HERE/$f" ] || PACKAGES+=("$HERE/$f")
+        done < <(git -C "$HERE" ls-files -- 'Casks/*.rb' 'Formula/*.rb')
     else
-        find "$HERE/Formula" "$HERE/Casks" -name '*.rb' 2>/dev/null | sort
+        mapfile -t PACKAGES < <(find "$HERE/Casks" "$HERE/Formula" -name '*.rb' 2>/dev/null | sort)
     fi
 }

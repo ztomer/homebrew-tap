@@ -129,7 +129,7 @@ cask "divoom-control" do
 
     stop_by_identity
 
-    # THE BACKSTOP FOR A HELPER THAT WROTE NO IDENTITY (ROADMAP P1.19). Since
+    # THE BACKSTOP FOR A HELPER THAT WROTE NO IDENTITY. Since
     # D.HELPER the app starts its helpers as helper apps under Contents/Helpers
     # (`open -n -g`). The menu-bar agent writes no identity file, so the pass
     # above cannot see it, and a tray the user kept past the GUI (or the MCP

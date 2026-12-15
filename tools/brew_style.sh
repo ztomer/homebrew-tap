@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# `brew style` over this tap's formula and casks (T1.2).
+# `brew style` over this tap's formula and casks.
 #
 # WHY A WRAPPER. `brew style` needs Homebrew's Ruby and rubocop, so it cannot
 # simply be a GOH_CI_STEPS step like the shell checks: on a machine without
@@ -15,10 +15,14 @@
 # warning — for a machine that genuinely will never have Homebrew, and only
 # there.
 set -euo pipefail
+GOH="${GOH_DIR:-${GOH:-$HOME/.local/share/goh/root}}"
+# bash >= 5, never Apple's 3.2 (goh lib/bash5.sh): re-execs under one, or dies naming the fix.
+# shellcheck source=/dev/null
+. "$GOH/lib/bash5.sh" || exit; goh_bash5 "$@"
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="${BASH_SOURCE[0]%/*}/.."
 # shellcheck source=tools/tap_files.sh
-. "$(dirname "${BASH_SOURCE[0]}")/tap_files.sh"
+. "$HERE/tools/tap_files.sh"
 
 if ! command -v brew >/dev/null 2>&1; then
     msg="SKIPPED: brew is not installed, so 'brew style' did not run over this tap."
@@ -45,7 +49,6 @@ case "$work" in
 esac
 mkdir -p "$work/Formula" "$work/Casks"
 # Tracked package files only: a stray is named by tap_consistency, not styled here.
-while IFS= read -r f; do
-    cp "$f" "$work/${f#"$HERE"/}"
-done < <(package_files)
+package_files
+for f in "${PACKAGES[@]}"; do cp "$f" "$work/${f#"$HERE"/}"; done
 brew style "$work"/Formula/*.rb "$work"/Casks/*.rb </dev/null

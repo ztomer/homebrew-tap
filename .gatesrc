@@ -20,15 +20,10 @@ GOH_MAX_LINES=500                 # file-length cap; unset disables the check
 # allowlist means no exemptions.
 GOH_NO_KILL_BY_NAME=1
 
-# Every scanner's floor (goh v0.27.0, docs/config.md): a full-scope scan that
-# reads less than this has lost its subject and is red, not clean. Nine tenths
-# of what each read on 2026-10-14 (the house rule); lower one with the tree in
-# the same commit, never to absorb a scan that went blind. The last two were
-# measured 2026-10-19: the step named them as the scanners that read
-# something and declared no floor, which is the Phase 0 item (P0.1) unfinished
-# -- a scan that stopped reading would have passed. The shell lint's floor was
-# raised with the tree on 2026-10-20: it read 7 shell files (the new test is
-# one), and a floor of 1 could not fire on a scan that read almost nothing.
+# Every scanner's floor (goh docs/config.md): a full-scope scan that reads less
+# than this has lost its subject and is red, not clean. Nine tenths of what each
+# read when it was declared; lower one with the tree in the same commit, never
+# to absorb a scan that went blind.
 GOH_EMOJI_MIN_FILES=19                # read 21
 GOH_CONFLICT_MARKERS_MIN_FILES=19     # read 21
 GOH_FILE_LENGTH_MIN_FILES=5           # read 6
@@ -41,8 +36,6 @@ GOH_BARE_PYTHON_MIN_FILES=5           # read 6
 GOH_MD_LINKS_MIN_LINKS=5              # read 6
 GOH_TAP_WRITES_MIN_FILES=9            # read 11 (script/workflow files)
 GOH_UNREAPED_SPAWN_MIN_FILES=2        # read 3 (test files)
-# Declared 2026-11-15 (GOH.FLOORREQ, the grace's end): the eight scanners that read something and
-# had no floor, each at nine tenths of what it read that day.
 GOH_BARE_OPEN_MIN_FILES=11            # read 13 (shell and Python sources)
 GOH_BUSY_LOOP_MIN_FILES=11            # read 13 (shell sources)
 GOH_CHECKOUT_CREDENTIALS_MIN_FILES=0  # no workflow (GOH.PUBLICCIUNREADABLE)
@@ -53,16 +46,13 @@ GOH_PLURAL_HEDGE_MIN_FILES=11         # read 13 (sources)
 GOH_DEAD_PORT_MIN_FILES=2               # read 3 (2026-11-16, GOH.FLOORREQ)
 GOH_LOCALE_PREFIX_MIN_FILES=11          # read 13
 GOH_WORKFLOW_PINS_MIN_REFS=0          # no workflow: goh is private, a public repo's Actions cannot resolve it (GOH.PUBLICCIUNREADABLE)
-# Every step the pre-push gate runs (tools/gate.sh --full -> goh local_ci.sh). Until
-# CadGoose G0.18 nothing ran these: gate.sh --full ran the structural layer alone, and
-# this line named a rust_gate the tap has no Rust for, glued to structural by a missing colon.
-# PARALLEL STEPS (CIP.HOMEBREWTAP, 2026-11-30): three steps at once, the two longest declared first
-# so they start at once. Profiled with GOH_TIMINGS at load 31-35 on 16 cores: brew_style 3.8 s,
-# test_cask_uninstall_identity 3.5 s, test_cask_floor 1.5 s, structural 1.4 s, cask_floor 1.1 s,
-# test_tap_consistency 1.1 s, tap_consistency 0.4 s -- 12.8 s of steps run one after another; the
-# whole gate ran 16.8-19.7 s serial against 8.5-8.9 s at three (GOH_PROVEN=0, load 25-35). No two
-# steps share a path: each makes its own temp space with mktemp and writes nothing in the tree, and
-# brew style and brew ruby take no Homebrew lock, so no step carries a resource tag.
+GOH_SH_VALUES_MIN_FILES=11            # read 13 (shell sources)
+GOH_TEST_SUBJECTS_MIN_FILES=2         # read 3 (test files)
+# Every step the pre-push gate runs (tools/gate.sh --full -> goh local_ci.sh),
+# three at once, the longest declared first (CIP.HOMEBREWTAP). No two steps share
+# a path: each makes its own temp space with mktemp and writes nothing in the
+# tree, and brew style and brew ruby take no Homebrew lock, so no step carries a
+# resource tag.
 GOH_CI_JOBS=3
 GOH_CI_STEPS='bash tools/brew_style.sh:bash tools/tests/test_cask_uninstall_identity.sh:"$GOH_DIR/gates/structural.sh" --full:bash tools/tests/test_cask_floor.sh:bash tools/cask_floor.sh:bash tools/tests/test_tap_consistency.sh:bash tools/tap_consistency.sh'
 
@@ -70,6 +60,6 @@ GOH_CI_STEPS='bash tools/brew_style.sh:bash tools/tests/test_cask_uninstall_iden
 # turned that test red (goh red-run, BACKLOG 4.11; owner OW.8, 2026-10-31).
 GOH_RED_RUN=1
 
-# The one plan (goh roadmap, GOH.ROADMAPGATE): open entries only; debt in roadmap_seed.json.
+# The one plan (goh roadmap, GOH.ROADMAPGATE): open entries only.
 GOH_ROADMAP=ROADMAP.md
 GOH_LIVE_REGION_MIN_FILES=10            # GOH.LIVEREDRAWGATE canary 2026-12-03 (EST.LIVEREGIONFLOORS)
