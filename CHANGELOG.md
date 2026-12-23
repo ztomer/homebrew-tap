@@ -7,6 +7,11 @@ so neither is repeated here. The ROADMAP holds only what is OPEN.
 This file starts at 2026-10-14, where the tap began gating its own bumps; the
 history before it is the git log.
 
+## ztools downloads from ztomer/puny-eval _(2026-12-23)_
+
+- The ztools repository moved to `ztomer/puny-eval` and the old one is gone. The formula keeps its name, and
+  the version is still 4.2.0; only the address and the archive's checksum changed.
+
 ## The tap's scripts run on bash 5, and its three tests run the gate itself _(2026-12-15)_
 
 - Every bash file here starts with goh's bash 5 guard (`lib/bash5.sh`): started
