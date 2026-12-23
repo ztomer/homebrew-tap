@@ -1,8 +1,8 @@
 class Ztools < Formula
   desc "Local LLM tools: weekend planner, twitter summarizer, image renamer, model eval"
   homepage "https://github.com/ztomer/ztools"
-  url "https://github.com/ztomer/ztools/archive/refs/tags/v4.1.0.tar.gz"
-  sha256 "7efa22fe397330bc196e0647d67ad78709fa1193c029e7d91842e96691bc1508"
+  url "https://github.com/ztomer/ztools/archive/refs/tags/v4.2.0.tar.gz"
+  sha256 "690410a46fb3b3b5826ed9160e724a46a14664e64d5607f1b9d92856701a2877"
   license "MIT"
   head "https://github.com/ztomer/ztools.git", branch: "main"
 
