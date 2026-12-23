@@ -1,6 +1,6 @@
 cask "antiknob" do
-  version "0.15.4"
-  sha256 "9165f6a14116e33a3c3715f71a6e0fd4a22ac2a1699370558d425598b2c34ec7"
+  version "0.16.0"
+  sha256 "cec0eb04daad73148e6e440ab55aac71d25e1175f0c979ee8b5b1af97708bcd6"
 
   url "https://github.com/ztomer/antiknob/releases/download/v#{version}/Antiknob-v#{version}-aarch64.dmg"
   name "Antiknob"
