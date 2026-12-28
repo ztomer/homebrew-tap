@@ -1,8 +1,8 @@
 class Ztools < Formula
   desc "Local LLM tools: weekend planner, twitter summarizer, image renamer, model eval"
   homepage "https://github.com/ztomer/puny-eval"
-  url "https://github.com/ztomer/puny-eval/archive/refs/tags/v4.2.0.tar.gz"
-  sha256 "7483d880b0bd0b3863c8bcb0d1fc681cb34368a10551da5d27412e5bc6321a17"
+  url "https://github.com/ztomer/puny-eval/archive/refs/tags/v4.3.0.tar.gz"
+  sha256 "650ef4ebf9b7d2b9a6a9e8c6bdce3d8d0ad102088da129c399dbbb0e9103738b"
   license "MIT"
   head "https://github.com/ztomer/puny-eval.git", branch: "main"
 
