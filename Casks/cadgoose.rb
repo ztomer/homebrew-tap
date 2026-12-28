@@ -1,6 +1,6 @@
 cask "cadgoose" do
-  version "1.83"
-  sha256 "19f46cb04d1f20ab1a8cab04a0a297235c417e4914a0ed0823108bff7df059dd"
+  version "1.84"
+  sha256 "cc296323f19701fb8a8d7458b8134f97719db15e12960c5090f6be9022a0cca8"
 
   url "https://github.com/ztomer/CadGoose/releases/download/v#{version}/CadGoose-v#{version}.dmg"
   name "CadGoose"
